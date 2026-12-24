@@ -1,0 +1,49 @@
+/* Blurs everything inside the page wrapper, then unblurs smoothly */
+.page-content {
+  filter: blur(0px);
+  transition: filter 0.5s ease-out;
+}
+
+.page-content.blurred {
+  filter: blur(18px);
+  pointer-events: none; /* Prevents clicking blurry buttons during intro */
+  user-select: none;
+}
+
+/* Your existing logo animation */
+.intro-logo {
+  position: fixed;
+  z-index: 9999;
+  transform-origin: top left;
+  
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  
+  width: 220px;
+  height: auto;
+  pointer-events: none;
+
+  animation: shrinkToCorner 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+}
+
+@keyframes shrinkToCorner {
+  0% {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  75% {
+    top: -10px;
+    left: -10px;
+    transform: translate(0, 0) scale(0.2);
+    opacity: 1;
+  }
+  100% {
+    top: -10px;
+    left: -10px;
+    transform: translate(0, 0) scale(0.15);
+    opacity: 0;
+  }
+}

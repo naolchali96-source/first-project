@@ -1,0 +1,12 @@
+body{
+    justify-items: center;
+    align-items: center;
+}
+.hover:hover{
+    transform: scale(1.1);
+    transition-duration: 0.5s;
+}
+.hover{
+    transform: scale(1.0);
+    transition-duration: 0.5s;
+}
