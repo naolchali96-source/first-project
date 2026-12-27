@@ -1,5 +1,5 @@
 import './App.css';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 const CREATOR_CODE = "CHANGE-THIS-123";
 const ROLES = ["Student", "Parent", "Teacher", "Director", "President"];
 const STAFF = ["Teacher", "Director", "President"];
@@ -13,8 +13,16 @@ const TIMETABLE = Object.fromEntries(Object.entries({
   Friday: "Geography,Chemistry,Physics,Break,English,Mathematics",
 }).map(([day, list]) => [day, list.split(",").map((s, i) =>
   [TIMES[i], s, ["Mr sisay", "Mr elias", "Mr eyob", "-", "Mr amanuel", "Mr kassaye"][i]])]));
-const TEACHERS = ["Mathematics", "English", "Biology", "Physics", "History", "Chemistry"]
-  .map((subject, i) => ({ name: "Teacher " + "ABCDEF"[i], subject }));
+const TEACHERS = [
+  { name: "Mr. Sisay", subject: "Mathematics" },
+  { name: "Mr. Elias", subject: "English" },
+  { name: "Mr. Eyob", subject: "Biology" },
+  { name: "Mr. Amanuel", subject: "Physics" },
+  { name: "Mr. Kassaye", subject: "ICT" },
+  { name: "Ms. Hanna", subject: "History" },
+  { name: "Mr. Dawit", subject: "Chemistry" },
+];
+
 const DEMO = ROLES.map((role) => ({ name: "Demo " + role, email: role.toLowerCase() + "@fixnest.demo", password: role + "123", role, status: "approved" }));
 const NEWS = [
   { title: "Welcome to FIX NEST", text: "Welcome to your digital school community.", date: "School Community" },
@@ -96,7 +104,7 @@ function Login({ accounts, setAccounts, onLogin, say }) {
   };
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4 text-gray-900">
-      <div className="w-full max-w-md space-y-3 rounded-3xl border border-gray-200 bg-white p-8">
+      <div className="w-full max-w-md space-y-3 rounded-3xl border border-gray-200 bg-white p-8 shadow-lg">
         <div className="text-center">
           <div className="text-4xl">🔥</div>
           <h1 className="text-2xl">{signup ? "Create your account" : "Sign in"}</h1>
@@ -141,8 +149,26 @@ export default function App() {
   const [toast, setToast] = useState("");
   const say = (m) => { setToast(m); setTimeout(() => setToast(""), 3500); };
   const snackbar = toast && <div role="status" className="fixed bottom-4 left-4 right-4 z-50 rounded-lg bg-gray-900 px-4 py-3 text-sm text-white sm:right-auto">{toast}</div>;
+const [loading, setLoading] = useState(true);
 
+
+const [fading, setFading] = useState(false);
+
+useEffect(() => {
+  const fadeTimer = setTimeout(() => setFading(true), 2000);
+  const removeTimer = setTimeout(() => setLoading(false), 2800);
+  return () => {
+    clearTimeout(fadeTimer);
+    clearTimeout(removeTimer);
+  };
+}, []);
   if (!user) return <>
+  {loading && (
+  <div className={fading ? "preloader fade-out" : "preloader"}>
+    <div className="flame">🔥</div>
+    <p>FIX NEST</p>
+  </div>
+)}
     <Login accounts={accounts} setAccounts={setAccounts} say={say} onLogin={(a) => { setUser(a); setPage(a.role === "Creator" ? "approvals" : "overview"); setQuery(""); setTo(""); }} />
     {snackbar}
   </>;
@@ -176,7 +202,7 @@ export default function App() {
       {teachers.filter((t) => match(t.name + t.subject)).map((t) => (
         <Card key={t.name}>
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-red-100 font-medium text-red-800">{t.name.slice(-1).toUpperCase()}</div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-red-100 font-medium text-red-800">{(t.name.split(" ").pop()?.[0] || t.name[0]).toUpperCase()}</div>
             <div><h3 className="font-medium">{t.name}</h3><p className="text-sm text-gray-600">{t.subject}</p></div>
           </div>
           <button className="mt-4 text-sm font-medium text-red-700" onClick={() => message(t.name)}>Send message</button>
